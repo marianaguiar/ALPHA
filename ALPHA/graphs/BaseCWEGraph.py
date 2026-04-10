@@ -543,7 +543,7 @@ class BaseCWEGraph(ABC):
                 predicted_cwe = predicted_cwe_list[-1] \
                     if len(predicted_cwe_list) > 0 \
                         else None                   
-                predicted_cwe = predicted_cwe.replace("CWE-", "") if predicted_cwe is not None else None
+                predicted_cwe = str(int(predicted_cwe.replace("CWE-", "").strip())) if predicted_cwe is not None else None
                 penalty = self.calculate_penalty_score(true_cwe=gt, predicted_cwe=predicted_cwe)
                 alpha_score[llm_model] += penalty["penalty"]
                 penalty_scores[llm_model] = penalty["penalty"]

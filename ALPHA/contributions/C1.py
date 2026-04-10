@@ -1,9 +1,10 @@
 import os, sys
+
 sys.path.append(f"{os.path.dirname(os.path.abspath(__file__))}/../..")
 
 from ALPHA.graphs.WeaknessCWEGraph import WeaknessCWEGraph
 from ALPHA.AlphaMultiRun import ALPHAMultiRun
-from ALPHA.ALPHA import ALPHA
+from ALPHA import ALPHA
 
 EDA_PATH = "ALPHA/eda_results.json"
 
@@ -24,15 +25,21 @@ graph = WeaknessCWEGraph(EDA_PATH)
 #     "phi4_latest_deepseek_coder_6_7b_devstral_24b.json")
 
 # SVEN
-e_1 = ("experiments/exp_dir_SVEN_python_1/SVEN_python_qwen2_5_coder_32b_"
+e_1 = (
+    "experiments/exp_dir_SVEN_python_1/SVEN_python_qwen2_5_coder_32b_"
     "python_mistral_latest_python_qwen2_5_coder_latest_python_llama3_1_latest_"
-    "python_phi4_latest_python_deepseek_coder_6_7b_python_devstral_24b.json")
-e_2 = ("experiments/exp_dir_SVEN_python_2/SVEN_python_qwen2_5_coder_32b_"
+    "python_phi4_latest_python_deepseek_coder_6_7b_python_devstral_24b.json"
+)
+e_2 = (
+    "experiments/exp_dir_SVEN_python_2/SVEN_python_qwen2_5_coder_32b_"
     "python_mistral_latest_python_qwen2_5_coder_latest_python_llama3_1_latest_"
-    "python_phi4_latest_python_deepseek_coder_6_7b_python_devstral_24b.json")
-e_3 = ("experiments/exp_dir_SVEN_python_3/SVEN_python_qwen2_5_coder_32b_"
+    "python_phi4_latest_python_deepseek_coder_6_7b_python_devstral_24b.json"
+)
+e_3 = (
+    "experiments/exp_dir_SVEN_python_3/SVEN_python_qwen2_5_coder_32b_"
     "python_mistral_latest_python_qwen2_5_coder_latest_python_llama3_1_latest_"
-    "python_phi4_latest_python_deepseek_coder_6_7b_python_devstral_24b.json")
+    "python_phi4_latest_python_deepseek_coder_6_7b_python_devstral_24b.json"
+)
 
 # summary = alpha.get_alpha_multi_run(
 #     prediction_paths=[
@@ -55,8 +62,6 @@ security_eval = "experiments/SAST/SecurityEval_sast_transformed_any_match.json"
 alpha_instance = ALPHA(
     predictions_path=sven,
     # predictions_path=security_eval,
-    eda_path=EDA_PATH
+    eda_path=EDA_PATH,
 )
-alpha_instance.export_alpha(
-    output_path="ALPHA/alpha_results/sast_sven_any/sast_sven_any.json"
-)
+alpha_instance.export_alpha(output_path="ALPHA/alpha_results/sast_sven_any/sast_sven_any.json")

@@ -1,28 +1,32 @@
 # Adaptive Learning via Penalty in Hierarchical Assessment
 
-import os, sys
-sys.path.append(f"{os.path.dirname(os.path.abspath(__file__))}/..")
-
 from pathlib import Path
 
-from ALPHA.graphs.FullCWEGraph import FullCWEGraph
-from ALPHA.graphs.WeaknessCWEGraph import WeaknessCWEGraph
+from .graphs.FullCWEGraph import FullCWEGraph
+from .graphs.WeaknessCWEGraph import WeaknessCWEGraph
+
 
 class ALPHA:
-    def __init__(self, 
+    def __init__(self,
                  predictions_path: str,
-                 eda_path: str) -> None:
+                 eda_path: str,
+                 depth_analysis_path: str = None) -> None:
         self.predictions_path = predictions_path
         self.eda_path = eda_path
+        self.depth_analysis_path = depth_analysis_path
 
 
     def create_full_graph(self) -> FullCWEGraph:
         """Creates ALPHA/eda_results.json full CWE graph including all types."""
+        if self.depth_analysis_path:
+            return FullCWEGraph(self.eda_path, self.depth_analysis_path)
         return FullCWEGraph(self.eda_path)
-    
-    
+
+
     def create_weakness_graph(self) -> WeaknessCWEGraph:
         """Create weakness-only CWE graph (recommended for LLM evaluation)."""
+        if self.depth_analysis_path:
+            return WeaknessCWEGraph(self.eda_path, self.depth_analysis_path)
         return WeaknessCWEGraph(self.eda_path)
     
     
