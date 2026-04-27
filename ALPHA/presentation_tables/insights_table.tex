@@ -1,0 +1,21 @@
+\begin{table}[h]
+\centering
+\caption{LLM + SATs Performance Improvements over LLM-Only Approach}
+\vspace{0.3cm}
+\label{tab:sats_improvements}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l|ccc|cc|c}
+\hline
+\textbf{Model} & \textbf{ALPHA} & \textbf{F1-Score} & \textbf{Recall} & \textbf{Patch Correct} & \textbf{Patch Correct} & \textbf{Patch} \\
+ & \textbf{Improv. (\%)} & \textbf{Improv. (\%)} & \textbf{Improv. (\%)} & \textbf{LLM-Only (\%)} & \textbf{LLM + SATs (\%)} & \textbf{Change (\%)} \\
+\hline
+Claude Opus 4.6 & 31.7 & 7.3 & 22.6 & 69.4 & 26.7 & -42.7 \\
+Nova 2 Lite & 27.6 & 27.8 & 43.5 & 45.5 & 12.9 & -32.6 \\
+DeepSeek V3.2 & 24.6 & 15.7 & 24.2 & 17.4 & 6.9 & -10.4 \\
+Qwen3 Coder Next & 20.4 & 29.0 & 34.5 & 44.6 & 19.8 & -24.8 \\
+\hline
+\textbf{Average} & \textbf{26.1} & \textbf{20.0} & \textbf{31.2} & --- & --- & --- \\
+\hline
+\end{tabular}
+}
+\end{table}

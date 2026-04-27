@@ -1,0 +1,6 @@
+Model,Approach,ALPHA_Score,CWE_Precision,CWE_Recall,CWE_F1_Score,Patched_Correct_%
+DeepSeek 2,LLM-Only,7.54,0.340,0.273,0.303,17.4
+Kimi k2.5_llm-only,LLM-Only,7.98,0.344,0.265,0.299,24.0
+Qwen qwen3-coder-next,LLM-Only,8.32,0.315,0.240,0.272,44.6
+Nova 2-lite-v1:0,LLM-Only,9.51,0.277,0.190,0.226,45.5
+Claude opus-4-6-v1,LLM-Only,9.72,0.413,0.256,0.316,69.4
