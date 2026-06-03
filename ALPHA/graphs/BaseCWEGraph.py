@@ -516,7 +516,8 @@ class BaseCWEGraph(ABC):
             dataset_path: Path to dataset JSON file
             gt_key: Key in dataset entries for ground truth CWE ID
         """
-        alpha_score: DefaultDict[str, int] = DefaultDict(int)
+        alpha_score: DefaultDict[str, float] = DefaultDict(float)
+        alpha_count: DefaultDict[str, int] = DefaultDict(int)
         detailed_result: List[Dict] = []
 
         with open(predictions_path, "r") as pred_f:
@@ -565,6 +566,7 @@ class BaseCWEGraph(ABC):
                 }
 
                 alpha_score[llm_model] += selected_penalty["penalty"]
+                alpha_count[llm_model] += 1
                 penalty_scores[llm_model] = selected_penalty
 
             detailed_result.append(
@@ -575,13 +577,24 @@ class BaseCWEGraph(ABC):
                 }
             )
 
+        # Calculate average scores
+        alpha_average = {
+            model: alpha_score[model] / alpha_count[model] if alpha_count[model] > 0 else 0
+            for model in alpha_score
+        }
+
         # create parent dirs
         Path(alpha_path).parent.mkdir(parents=True, exist_ok=True)
         Path(detailed_result_path).parent.mkdir(parents=True, exist_ok=True)
 
-        # Save alpha scores
+        # Save alpha scores (both sum and average)
+        alpha_results = {
+            "sum": dict(alpha_score),
+            "average": alpha_average,
+            "count": dict(alpha_count),
+        }
         with open(alpha_path, "w") as alpha_f:
-            json.dump(alpha_score, alpha_f, indent=2)
+            json.dump(alpha_results, alpha_f, indent=2)
         print(f"Saved ALPHA scores to {alpha_path}")
 
         # Save detailed results

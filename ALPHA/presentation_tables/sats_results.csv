@@ -1,5 +1,0 @@
-Model,Approach,ALPHA_Score,CWE_Precision,CWE_Recall,CWE_F1_Score,Patched_Correct_%
-DeepSeek 2,SATS,5.68,0.363,0.339,0.350,6.9
-Qwen qwen3-coder-next,SATS,6.62,0.386,0.322,0.351,19.8
-Claude opus-4-6-v1,SATS,6.64,0.369,0.314,0.339,26.7
-Nova 2-lite-v1:0,SATS,6.88,0.306,0.273,0.288,12.9

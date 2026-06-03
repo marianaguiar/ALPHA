@@ -1,5 +1,0 @@
-Model,LLM_ALPHA,LLM_Precision,LLM_Recall,LLM_F1,SATS_ALPHA,SATS_Precision,SATS_Recall,SATS_F1,ALPHA_Improvement_%,F1_Improvement_%
-Claude opus-4-6-v1,9.72,0.413,0.256,0.316,6.64,0.369,0.314,0.339,31.7,7.3
-DeepSeek 2,7.54,0.340,0.273,0.303,5.68,0.363,0.339,0.350,24.6,15.7
-Nova 2-lite-v1:0,9.51,0.277,0.190,0.226,6.88,0.306,0.273,0.288,27.6,27.8
-Qwen qwen3-coder-next,8.32,0.315,0.240,0.272,6.62,0.386,0.322,0.351,20.4,29.0
